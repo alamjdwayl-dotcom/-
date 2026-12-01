@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>صباح الخير</title>
+<style>
+:root{--bg:#f4e6cf;--sf:#fff9ef;--cd:#fffdf9;--so:#f9efe0;--dk:#4c2d19;--md:#6b4125;--gd:#e5b869;--tx:#352012;--mt:#785b46;--bd:#ead6b7;--dg:#b83b3b}
+body.dark{--bg:#181310;--sf:#241c17;--cd:#2c221c;--so:#352922;--dk:#140f0c;--md:#3a2619;--gd:#d4a14a;--tx:#f6ece0;--mt:#c6b19c;--bd:#433329}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;width:100%;overflow-x:hidden;background:var(--bg);color:var(--tx);font-family:system-ui,Tahoma,Arial,sans-serif;line-height:1.4}
+body{padding-bottom:20px}
+.top{background:linear-gradient(135deg,var(--dk),var(--md));color:#fff8ed;padding:12px 14px;border-radius:0 0 20px 20px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.top h1{margin:0;font-size:1.1rem;font-weight:800}
+.top p{margin:2px 0 0;font-size:.75rem;opacity:.9}
+.badge{background:rgba(255,255,255,.18);padding:4px 9px;border-radius:99px;font-size:.72rem;font-weight:700;white-space:nowrap}
+.wrap{padding:10px;max-width:760px;margin:0 auto}
+.sec{display:none}.sec.on{display:block}
+.strip{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}.strip::-webkit-scrollbar{display:none}
+.chip{border:1px solid var(--bd);background:var(--sf);color:var(--tx);padding:6px 11px;border-radius:99px;font-size:.78rem;font-weight:700;white-space:nowrap;cursor:pointer}
+.chip.on{background:var(--dk);color:#fff9ef;border-color:var(--dk)}
+body.dark .chip.on{background:var(--gd);color:#1c130d;border-color:var(--gd)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.cat{background:var(--sf);border:1px solid var(--bd);border-radius:16px;overflow:hidden;cursor:pointer;text-align:center}
+.cat-top{height:82px;display:flex;align-items:center;justify-content:center;font-size:2rem;color:#fff}
+.cat-b{padding:8px 6px 10px}
+.cat-b h2{margin:0;font-size:.86rem;font-weight:800}
+.cat-b span{display:block;font-size:.7rem;color:var(--mt);margin-top:2px}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.c-vis{min-height:122px;padding:8px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;color:#fff}
+.c-row{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.c-tag{background:rgba(255,250,240,.92);color:#3b2212;padding:2px 7px;border-radius:99px;font-size:.66rem;font-weight:700}
+.fav{width:28px;height:28px;border:none;border-radius:50%;background:rgba(255,250,240,.95);color:#7c4d35;font-size:.9rem;cursor:pointer}
+.fav.on{color:#d62839}
+.c-txt{margin-top:6px;background:rgba(20,12,7,.58);padding:7px 8px;border-radius:10px;font-size:.8rem;font-weight:700;text-align:center}
+.c-act{display:flex;gap:5px;padding:6px;background:var(--sf);border-top:1px solid var(--bd)}
+.btn{flex:1;border:1px solid var(--bd);background:var(--so);color:var(--tx);padding:5px;border-radius:8px;font-size:.72rem;font-weight:700;cursor:pointer}
+.btn.p{background:var(--dk);color:#fff8ed;border-color:var(--dk)}
+body.dark .btn.p{background:var(--gd);color:#1c130d;border-color:var(--gd)}
+.more{width:100%;margin-top:10px;border:1px solid var(--bd);background:var(--sf);color:var(--tx);padding:9px;border-radius:11px;font-size:.82rem;font-weight:800;cursor:pointer}
+.ban{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:7px 10px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;font-size:.82rem}
+.box{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:12px}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--bd)}.srow:last-child{border:none;padding-bottom:0}
+.srow h3{margin:0;font-size:.86rem}.srow p{margin:2px 0 0;font-size:.73rem;color:var(--mt)}
+.act{border:none;border-radius:9px;padding:7px 11px;font-size:.76rem;font-weight:700;cursor:pointer;background:var(--dk);color:#fff8ed}
+body.dark .act{background:var(--gd);color:#1c130d}
+.act.d{background:var(--dg);color:#fff}
+.empty{text-align:center;padding:24px 12px;background:var(--sf);border:1px dashed var(--bd);border-radius:16px;color:var(--mt);font-size:.82rem;grid-column:1/-1}
+.nav{margin-top:12px;background:var(--dk);color:#f6e7cf;display:grid;grid-template-columns:repeat(4,1fr);padding:6px 4px;border-radius:16px}
+.nbtn{background:none;border:none;color:inherit;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px;border-radius:11px;font-size:.68rem;font-weight:700;cursor:pointer}
+.nbtn.on{background:var(--gd);color:#2c180c}
+.mod{position:fixed;inset:0;background:rgba(0,0,0,.68);z-index:60;display:none;align-items:flex-end;justify-content:center}.mod.on{display:flex}
+.sh{width:100%;max-width:680px;max-height:90vh;overflow-y:auto;background:var(--sf);color:var(--tx);border-radius:20px 20px 0 0;padding:12px}
+.sh-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.sh-h h3{margin:0;font-size:.96rem}
+.x{width:30px;height:30px;border-radius:50%;border:1px solid var(--bd);background:var(--so);color:var(--tx);font-weight:800;cursor:pointer}
+.pv{display:flex;align-items:center;justify-content:center;background:var(--so);border:1px solid var(--bd);border-radius:12px;padding:10px;margin-bottom:8px;min-height:170px}
+.cv{border-radius:14px;padding:12px;display:flex;align-items:center;justify-content:center;text-align:center;max-width:100%}
+.r1{width:190px;height:190px}.r4{width:170px;height:212px}.r9{width:140px;height:248px}.r16{width:250px;height:140px}
+.cv-t{color:#fff;font-weight:800;font-size:.88rem;background:rgba(20,12,7,.55);padding:7px 9px;border-radius:9px;width:100%;word-break:break-word}
+.lbl{display:block;font-size:.74rem;font-weight:800;margin:7px 0 4px;color:var(--mt)}
+textarea{width:100%;min-height:60px;border-radius:10px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);padding:7px 9px;font-family:inherit;font-size:.84rem}
+.tpl{min-width:74px;border:2px solid transparent;border-radius:10px;padding:7px 5px;color:#fff;font-size:.7rem;font-weight:800;text-align:center;white-space:nowrap;cursor:pointer}.tpl.on{border-color:var(--gd)}
+.ft{display:grid;grid-template-columns:1fr 1.5fr;gap:7px;margin-top:10px}
+.toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#24150c;color:#fff8ed;padding:7px 14px;border-radius:99px;font-size:.78rem;font-weight:700;display:none;z-index:90;white-space:nowrap}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1 id="tMain">صباح الخير</h1>
+    <p id="tSub">بطاقات وأذكار صباحية للمشاركة</p>
+  </div>
+  <span class="badge" id="favBadge">المفضلة: 0</span>
+</header>
+
+<main class="wrap">
+  <section id="v-home" class="sec on">
+    <div class="strip" id="strip"></div>
+    <div class="ban" id="ban" style="display:none"><strong id="banT"></strong><button class="btn" style="flex:none;padding:4px 9px" id="clrCat">الكل</button></div>
+    <div class="grid" id="gHome"></div>
+    <button class="more" id="moreBtn" style="display:none">عرض المزيد</button>
+  </section>
+
+  <section id="v-cats" class="sec"><div class="grid" id="gCats"></div></section>
+  <section id="v-favs" class="sec"><div class="grid" id="gFavs"></div></section>
+
+  <section id="v-set" class="sec">
+    <div class="box">
+      <div class="srow"><div><h3>المظهر</h3><p>النمط النهاري أو الليلي</p></div><button class="act" id="bTheme">تبديل</button></div>
+      <div class="srow"><div><h3>محرر البطاقة</h3><p>تخصيص العبارة والأبعاد والقالب</p></div><button class="act" id="bEd">فتح المحرر</button></div>
+      <div class="srow"><div><h3>مسح المفضلة</h3><p>حذف البطاقات المحفوظة</p></div><button class="act d" id="bClrFav">مسح</button></div>
+    </div>
+  </section>
+
+  <nav class="nav">
+    <button class="nbtn on" data-v="home"><span>🏠</span><span>الرئيسية</span></button>
+    <button class="nbtn" data-v="cats"><span>🗂️</span><span>الأقسام</span></button>
+    <button class="nbtn" data-v="favs"><span>🤍</span><span>المفضلة</span></button>
+    <button class="nbtn" data-v="set"><span>⚙️</span><span>الإعدادات</span></button>
+  </nav>
+</main>
+
+<div class="mod" id="mod">
+  <div class="sh">
+    <div class="sh-h"><h3>محرر البطاقة</h3><button class="x" id="xMod">✕</button></div>
+    <div class="pv"><div class="cv r1" id="cv"><div class="cv-t" id="cvT"></div></div></div>
+    <label class="lbl" for="edTxt">النص</label>
+    <textarea id="edTxt"></textarea>
+    <span class="lbl">الأبعاد</span>
+    <div class="strip" id="rRow">
+      <button class="chip on" data-r="1:1">1:1</button>
+      <button class="chip" data-r="4:5">4:5</button>
+      <button class="chip" data-r="9:16">9:16</button>
+      <button class="chip" data-r="16:9">16:9</button>
+    </div>
+    <span class="lbl">القوالب</span>
+    <div class="strip" id="tRow"></div>
+    <div class="ft">
+      <button class="btn" style="padding:9px;font-size:.8rem" id="bCopy">نسخ</button>
+      <button class="btn p" style="padding:9px;font-size:.8rem" id="bShare">مشاركة</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(()=>{
+const INIT=4,K_FAV="mobeasy_sb_fav",K_DRK="mobeasy_sb_drk",mem={};
+const getS=k=>{try{return localStorage.getItem(k)}catch(e){return k in mem?mem[k]:null}};
+const setS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){mem[k]=v}};
+
+const TPLS=[
+  {id:"sun",n:"صباح دافئ",g:"linear-gradient(135deg,#f3a847,#d96b27)"},
+  {id:"rose",n:"ورد حالم",g:"linear-gradient(135deg,#e86f8c,#8b2f52)"},
+  {id:"cof",n:"قهوة",g:"linear-gradient(135deg,#a66b3e,#4b2a14)"},
+  {id:"fri",n:"الجمعة",g:"linear-gradient(135deg,#3f8f79,#1d4e44)"},
+  {id:"eve",n:"مساء",g:"linear-gradient(135deg,#4b5d9e,#23284d)"}
+];
+
+const CATS=[
+  {id:"coffee",t:"مع القهوة",i:"☕",g:"linear-gradient(135deg,#d9934c,#6f3d19)"},
+  {id:"roses",t:"بالورد",i:"🌹",g:"linear-gradient(135deg,#f0809c,#9e2a4b)"},
+  {id:"friday",t:"صباح الجمعة",i:"🕌",g:"linear-gradient(135deg,#57a78d,#245447)"},
+  {id:"adhkar",t:"أذكار الصباح",i:"✨",g:"linear-gradient(135deg,#e2b254,#8a561c)"},
+  {id:"friends",t:"للأصدقاء",i:"🤝",g:"linear-gradient(135deg,#f2a65a,#b85d19)"},
+  {id:"spouses",t:"للزوج والزوجة",i:"💛",g:"linear-gradient(135deg,#e68a6e,#963d2d)"},
+  {id:"lovers",t:"للمحبين",i:"🌷",g:"linear-gradient(135deg,#e87893,#8c2b4a)"},
+  {id:"evening",t:"مساء الخير",i:"🌙",g:"linear-gradient(135deg,#6374b8,#29305c)"}
+];
+
+const CARDS=[
+  {id:"1",c:"coffee",x:"صباح القهوة الدافئة ورائحة البدايات الجميلة.",p:"cof"},
+  {id:"2",c:"coffee",x:"فنجان قهوة وابتسامة هادئة تكفي لصناعة صباح رائع.",p:"sun"},
+  {id:"3",c:"roses",x:"صباح الورد والياسمين، جعل الله يومك مزدهراً بكل خير.",p:"rose"},
+  {id:"4",c:"roses",x:"أهديك باقة ورد صباحية تفوح منها المحبة والسلام.",p:"rose"},
+  {id:"5",c:"friday",x:"جمعة مباركة، أسأل الله أن يملأ يومك طمأنينة وبركة.",p:"fri"},
+  {id:"6",c:"adhkar",x:"أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله.",p:"sun"},
+  {id:"7",c:"adhkar",x:"اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت.",p:"fri"},
+  {id:"8",c:"friends",x:"صباح الخير لأصدقاء يجعلون الأيام أجمل وأخف.",p:"sun"},
+  {id:"9",c:"spouses",x:"صباح الخير يا شريك العمر، بك يحلو الصباح.",p:"rose"},
+  {id:"10",c:"lovers",x:"صباح الخير لمن يسكن القلب قبل أن يبدأ اليوم.",p:"rose"},
+  {id:"11",c:"evening",x:"مساء الخير والهدوء، راحة بال ونهاية يوم جميلة.",p:"eve"},
+  {id:"12",c:"evening",x:"مساء النور والسكينة، استقبل المساء بقلب مطمئن.",p:"eve"}
+];
+
+let favs=JSON.parse(getS(K_FAV)||"[]");if(!Array.isArray(favs))favs=[];
+let curCat="all",lim=INIT,ed={x:"",r:"1:1",p:"sun"};
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const getCat=id=>CATS.find(z=>z.id===id)||CATS[0];
+const getTpl=id=>TPLS.find(z=>z.id===id)||TPLS[0];
+
+function toast(m){const b=$("toast");b.textContent=m;b.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>b.style.display="none",1700)}
+function updFav(){$("favBadge").textContent="المفضلة: "+favs.length;setS(K_FAV,JSON.stringify(favs))}
+
+function mkCard(item){
+  const cat=getCat(item.c),tpl=getTpl(item.p),isF=favs.includes(item.id);
+  const el=document.createElement("div");el.className="card";
+  el.innerHTML=`<div class="c-vis" style="background:${tpl.g}"><div class="c-row"><span class="c-tag">${cat.i} ${cat.t}</span><button class="fav ${isF?"on":""}">${isF?"♥":"♡"}</button></div><div class="c-txt">${esc(item.x)}</div></div><div class="c-act"><button class="btn e">تحرير</button><button class="btn p s">مشاركة</button></div>`;
+  el.querySelector(".fav").onclick=e=>{e.stopPropagation();const i=favs.indexOf(item.id);if(i>=0){favs.splice(i,1);toast("أُزيل من المفضلة")}else{favs.push(item.id);toast("أُضيف للمفضلة")}updFav();draw()};
+  const open=()=>openEd(item.x,item.p);
+  el.querySelector(".c-vis").onclick=open;
+  el.querySelector(".e").onclick=open;
+  el.querySelector(".s").onclick=()=>share(item.x);
+  return el;
+}
+
+function draw(){
+  const st=$("strip");st.innerHTML="";
+  const a=document.createElement("button");a.className="chip"+(curCat==="all"?" on":"");a.textContent="الكل";a.onclick=()=>{curCat="all";lim=INIT;draw()};st.appendChild(a);
+  CATS.forEach(c=>{const b=document.createElement("button");b.className="chip"+(curCat===c.id?" on":"");b.textContent=c.t;b.onclick=()=>{curCat=c.id;lim=INIT;draw()};st.appendChild(b)});
+
+  const list=curCat==="all"?CARDS:CARDS.filter(z=>z.c===curCat);
+  $("ban").style.display=curCat==="all"?"none":"flex";
+  if(curCat!=="all")$("banT").textContent=getCat(curCat).i+" "+getCat(curCat).t;
+
+  const g=$("gHome");g.innerHTML="";
+  list.slice(0,lim).forEach(z=>g.appendChild(mkCard(z)));
+  $("moreBtn").style.display=list.length>lim?"block":"none";
+
+  const gc=$("gCats");gc.innerHTML="";
+  CATS.forEach(c=>{const d=document.createElement("div");d.className="cat";d.innerHTML=`<div class="cat-top" style="background:${c.g}">${c.i}</div><div class="cat-b"><h2>${esc(c.t)}</h2><span>${CARDS.filter(z=>z.c===c.id).length} بطاقات</span></div>`;d.onclick=()=>{curCat=c.id;lim=INIT;go("home")};gc.appendChild(d)});
+
+  const gf=$("gFavs");gf.innerHTML="";
+  const fl=CARDS.filter(z=>favs.includes(z.id));
+  if(!fl.length)gf.innerHTML=`<div class="empty">لا توجد بطاقات في المفضلة.</div>`;
+  else fl.forEach(z=>gf.appendChild(mkCard(z)));
+}
+
+function go(v){
+  document.querySelectorAll(".sec").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
+  document.querySelectorAll(".nbtn").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  $("tMain").textContent=v==="home"?"صباح الخير":v==="cats"?"الأقسام":v==="favs"?"المفضلة":"الإعدادات";
+  draw();
+}
+
+function drawTpls(){
+  const r=$("tRow");r.innerHTML="";
+  TPLS.forEach(t=>{const b=document.createElement("button");b.className="tpl"+(ed.p===t.id?" on":"");b.style.background=t.g;b.textContent=t.n;b.onclick=()=>{ed.p=t.id;updEd();drawTpls()};r.appendChild(b)});
+}
+
+function updEd(){
+  const t=getTpl(ed.p);
+  $("cv").style.background=t.g;
+  $("cv").className="cv "+({ "1:1":"r1","4:5":"r4","9:16":"r9","16:9":"r16" }[ed.r]||"r1");
+  document.querySelectorAll("#rRow .chip").forEach(c=>c.classList.toggle("on",c.dataset.r===ed.r));
+  $("cvT").textContent=ed.x.trim()||"عبارتك هنا";
+}
+
+function openEd(x,p){ed={x,r:"1:1",p};$("edTxt").value=x;drawTpls();updEd();$("mod").classList.add("on")}
+function copy(x){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(x).then(()=>toast("تم النسخ"),()=>toast("تعذّر النسخ"));else toast("تم النسخ")}
+function share(x){if(!x.trim())return;if(navigator.share)navigator.share({text:x}).catch(()=>copy(x));else copy(x)}
+
+document.querySelectorAll(".nbtn").forEach(b=>b.onclick=()=>go(b.dataset.v));
+$("clrCat").onclick=()=>{curCat="all";lim=INIT;draw()};
+$("moreBtn").onclick=()=>{lim+=4;draw()};
+$("bTheme").onclick=()=>{const d=!document.body.classList.contains("dark");document.body.classList.toggle("dark",d);setS(K_DRK,d?"1":"0");toast(d?"ليلي":"نهاري")};
+$("bEd").onclick=()=>openEd("عبارتك هنا","sun");
+$("bClrFav").onclick=()=>{favs=[];updFav();draw();toast("تم المسح")};
+$("xMod").onclick=()=>$("mod").classList.remove("on");
+$("edTxt").oninput=e=>{ed.x=e.target.value;updEd()};
+document.querySelectorAll("#rRow .chip").forEach(c=>c.onclick=()=>{ed.r=c.dataset.r;updEd()});
+$("bCopy").onclick=()=>copy(ed.x);
+$("bShare").onclick=()=>share(ed.x+"\n("+getTpl(ed.p).n+" • "+ed.r+")");
+
+if(getS(K_DRK)==="1")document.body.classList.add("dark");
+updFav();draw();
+})();
+</script>
+</body>
+</html>
